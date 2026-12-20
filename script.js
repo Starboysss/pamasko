@@ -11,7 +11,7 @@
     sender: "Antonio F. Tepace",
     qrLabel: "GCash / QR Pamasko",
     accountName: "Antonio F. Tepace",
-    accountNumber: "09XX XXX XXXX", // ← replace with your real GCash number
+    accountNumber: "09975720381",
     qrSrc: "qr%20image/gcash-qr.jpg"
   };
 
@@ -26,7 +26,6 @@
   const accountNameEl = document.getElementById("accountName");
   const accountNumEl  = document.getElementById("accountNumber");
   const qrImage       = document.getElementById("qrImage");
-  const qrFallback    = document.getElementById("qrFallback");
   const copyBtn       = document.getElementById("copyBtn");
   const ambient       = document.getElementById("ambient");
 
@@ -44,10 +43,6 @@
   /* ---------- QR image ---------- */
   if (qrImage) {
     qrImage.src = CONFIG.qrSrc;
-    qrImage.addEventListener("error", function () {
-      qrImage.style.display = "none";
-      if (qrFallback) qrFallback.hidden = false;
-    });
   }
 
   /* ---------- Ambient floating particles ---------- */
