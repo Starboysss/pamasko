@@ -1,13 +1,12 @@
 /* ============================================================
-   Online Pamasko — script.js
+   Pamasko — script.js
    ============================================================ */
 
 (function () {
   "use strict";
 
-  /* ---------- EASY CONFIGURATION ---------- */
   const CONFIG = {
-    recipient: "Kaibigan",
+    recipient: "Mabuting Puso",
     sender: "Antonio F. Tepace",
     qrLabel: "GCash / QR Pamasko",
     accountName: "Antonio F. Tepace",
@@ -15,7 +14,6 @@
     qrSrc: "qr%20image/gcash-qr.jpg"
   };
 
-  /* ---------- DOM ---------- */
   const envelope      = document.getElementById("envelope");
   const letter        = document.getElementById("letter");
   const openBtn       = document.getElementById("openBtn");
@@ -29,7 +27,7 @@
   const copyBtn       = document.getElementById("copyBtn");
   const ambient       = document.getElementById("ambient");
 
-  /* ---------- URL personalization (?to=Ate&from=Antonio) ---------- */
+  /* Optional URL personalization: ?to=Ate%20Maria&from=Antonio */
   const params   = new URLSearchParams(window.location.search);
   const toName   = params.get("to")   || CONFIG.recipient;
   const fromName = params.get("from") || CONFIG.sender;
@@ -39,30 +37,26 @@
   if (qrLabelEl)     qrLabelEl.textContent     = CONFIG.qrLabel;
   if (accountNameEl) accountNameEl.textContent = CONFIG.accountName;
   if (accountNumEl)  accountNumEl.textContent  = CONFIG.accountNumber;
+  if (qrImage)       qrImage.src               = CONFIG.qrSrc;
 
-  /* ---------- QR image ---------- */
-  if (qrImage) {
-    qrImage.src = CONFIG.qrSrc;
-  }
-
-  /* ---------- Ambient floating particles ---------- */
+  /* Warm floating lanterns / embers */
   if (ambient && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const count = 26;
+    const count = 28;
     for (let i = 0; i < count; i++) {
       const dot = document.createElement("span");
-      const size = 4 + Math.random() * 9;
+      const size = 4 + Math.random() * 10;
       dot.style.width = size + "px";
       dot.style.height = size + "px";
       dot.style.left = Math.random() * 100 + "%";
-      dot.style.animationDuration = 10 + Math.random() * 14 + "s";
-      dot.style.animationDelay = -Math.random() * 18 + "s";
+      dot.style.animationDuration = 11 + Math.random() * 14 + "s";
+      dot.style.animationDelay = -Math.random() * 20 + "s";
       dot.style.setProperty("--drift-x", (Math.random() * 120 - 60) + "px");
-      dot.style.opacity = 0.35 + Math.random() * 0.45;
+      dot.style.opacity = 0.35 + Math.random() * 0.5;
       ambient.appendChild(dot);
     }
   }
 
-  /* ---------- Toast helper ---------- */
+  /* Toast helper */
   let toastEl = null;
   let toastTimer = null;
 
@@ -80,7 +74,7 @@
     }, 2200);
   }
 
-  /* ---------- Open envelope ---------- */
+  /* Open envelope */
   if (openBtn && envelope && letter) {
     openBtn.addEventListener("click", function () {
       envelope.classList.add("is-closing");
@@ -93,7 +87,7 @@
     });
   }
 
-  /* ---------- Close envelope / replay ---------- */
+  /* Close / replay */
   if (replayBtn && envelope && letter) {
     replayBtn.addEventListener("click", function () {
       letter.hidden = true;
@@ -108,13 +102,13 @@
     });
   }
 
-  /* ---------- Copy account number ---------- */
+  /* Copy GCash number */
   if (copyBtn && accountNumEl) {
     copyBtn.addEventListener("click", async function () {
       const text = accountNumEl.textContent.trim();
       try {
         await navigator.clipboard.writeText(text);
-        showToast("Nakopya ang numero!");
+        showToast("Nakopya ang numero: " + text);
       } catch (err) {
         const ta = document.createElement("textarea");
         ta.value = text;
@@ -122,7 +116,7 @@
         ta.select();
         try {
           document.execCommand("copy");
-          showToast("Nakopya ang numero!");
+          showToast("Nakopya ang numero: " + text);
         } catch (e) {
           showToast("Pindutin nang matagal upang kopyahin.");
         }
