@@ -3,79 +3,138 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Online Pamasko — Maligayang Pasko!</title>
-  <meta name="description" content="Isang maliit na online pamasko at taos-pusong pagbati ng Maligayang Pasko." />
-  <meta name="theme-color" content="#fffaf3" />
+  <title>Pamasko Para sa Pag-aaral — Antonio F. Tepace</title>
+  <meta name="description" content="Isang taos-puso at mapagkumbabang pakiusap ng pamasko mula sa isang 3rd-year CvSU CEIT student." />
+  <meta name="theme-color" content="#0b0d13" />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b9382c'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='%23fffaf3' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f97316'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%230b0d13' text-anchor='middle'%3E🎄%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Soft floating particles layer -->
+  <!-- Floating warm embers / parol lights -->
   <div class="ambient" id="ambient" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
 
-  <main class="pamasko" id="pamasko">
-
+  <main class="pamasko">
     <div class="card-wrap">
 
-      <!-- Envelope / Cover View -->
-      <section class="envelope" id="envelope" aria-label="Buksan ang regalo">
-        <div class="envelope__ribbon" aria-hidden="true"></div>
+      <!-- ================= ENVELOPE / COVER ================= -->
+      <section class="envelope" id="envelope" aria-label="Buksan ang sobre">
+        <div class="envelope__glow" aria-hidden="true"></div>
+        <div class="ribbon" aria-hidden="true"></div>
 
-        <p class="eyebrow">Para sa iyo</p>
+        <div class="seal" aria-hidden="true">
+          <span>✉</span>
+        </div>
+
+        <p class="eyebrow">Taos-pusong Pakiusap · Pasko 2026</p>
+
         <h1 class="envelope__title">
           Isang Sobre ng
-          <em>Pamasko &amp; Pasasalamat</em>
+          <em>Pamasko at Pang-eskwela</em>
         </h1>
 
         <p class="envelope__sub">
-          Maligayang Pasko! I-click ang sobre sa ibaba upang buksan ang munting regalo at pagbati.
+          Ako po si <strong>Antonio F. Tepace</strong>, 20 taong gulang, 3rd-year
+          na estudyante sa Cavite State University — Main Campus
+          (College of Engineering and Information Technology).
+        </p>
+
+        <p class="envelope__sub envelope__sub--soft">
+          Buong kapakumbabaan ko pong hinihingi ang inyong munting tulong
+          ngayong kapaskuhan. I-click ang sobre upang basahin ang aking liham.
         </p>
 
         <button class="open-btn" id="openBtn" type="button">
-          <span class="open-btn__icon" aria-hidden="true">✉</span>
-          Buksan ang Sobre
+          <span>Buksan ang Sobre</span>
+          <span aria-hidden="true">→</span>
         </button>
 
-        <p class="envelope__hint">Para kay: <strong id="recipientName">Kaibigan</strong></p>
+        <p class="envelope__hint">
+          Para kay: <strong id="recipientName">Mabuting Puso</strong>
+        </p>
       </section>
 
-      <!-- Revealed Content -->
+      <!-- ================= LETTER / REVEALED ================= -->
       <section class="letter" id="letter" hidden aria-live="polite">
-        <div class="letter__top">
-          <p class="eyebrow">Maligayang Pasko at Masaganang Bagong Taon</p>
-          <h2 class="letter__title">
-            Sana’y mapuno ang iyong <em>puso at tahanan</em> ng liwanag.
-          </h2>
-        </div>
+        <div class="letter__badge">🎄 Maligayang Pasko po</div>
 
-        <div class="letter__message">
+        <h2 class="letter__title">
+          Kumakatok po ako sa inyong <em>mabuting puso.</em>
+        </h2>
+
+        <div class="letter__body">
           <p>
-            Ang maliit na regalong ito ay tanda ng taos-pusong pasasalamat at
-            pagmamahal. Hindi man ito materyal na bagay na hawak sa kamay,
-            dalangin ko na magbigay ito ngiti sa iyong puso ngayong kapaskuhan.
+            Hindi ko po alam kung paano sisimulan nang hindi po nahihiya, ngunit
+            nais ko pong maging tapat: ako po ay isang ordinaryong estudyante na
+            nagsisikap makatapos ng pag-aaral sa CvSU Main Campus.
           </p>
           <p>
-            Nawa’y pagpalain ka at ang iyong pamilya ng kalusugan, kapayapaan,
-            at masasayang alaala sa buong taon. Salamat sa pagiging bahagi ng
-            aking paglalakbay — mabuhay ka at maligayang Pasko!
+            Sa ngayon po, mabigat ang mga gastusin sa kolehiyo—mga project,
+            pamasahe papasok at pauwi, internet para sa mga requirements, at
+            munting baon sa araw-araw. Sinubukan ko na pong magtipid at
+            mag-extra, ngunit may mga panahong kulang pa rin po talaga.
+          </p>
+          <p>
+            Kaya po ngayong Pasko, buong pagpapakumbaba ko pong hinihingi ang
+            inyong tulong—kahit gaano man kaliit—upang makatulong sa aking
+            pangangailangan sa paaralan at sa aming maliit na handaan sa bahay.
+            Kung wala man po kayong maibigay, sapat na po sa akin ang inyong
+            dalangin at pagbati.
+          </p>
+          <p class="letter__thanks">
+            Maraming salamat po sa inyong kabutihan. Nawa’y pagpalain po kayo
+            at ang inyong pamilya ng masaganang Pasko at masaganang Bagong Taon.
           </p>
         </div>
 
+        <!-- Humble reasons / transparent breakdown -->
+        <div class="needs">
+          <div class="need">
+            <span class="need__icon">📚</span>
+            <div>
+              <strong>School Projects</strong>
+              <span>Printing, materials, at software requirements</span>
+            </div>
+          </div>
+          <div class="need">
+            <span class="need__icon">🚌</span>
+            <div>
+              <strong>Pamasahe &amp; Baon</strong>
+              <span>Araw-araw na pasok sa CvSU Main Campus</span>
+            </div>
+          </div>
+          <div class="need">
+            <span class="need__icon">📶</span>
+            <div>
+              <strong>Load / Internet</strong>
+              <span>Para sa online submissions at coding</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- QR PANEL -->
         <div class="qr-panel">
-          <div class="qr-panel__head">
-            <span class="qr-panel__label" id="qrLabel">GCash / QR Pamasko</span>
+          <div class="qr-panel__top">
+            <div>
+              <span class="qr-panel__label" id="qrLabel">GCash / QR Pamasko</span>
+              <p class="qr-panel__sub">Kahit maliit na halaga, malaking tulong na po.</p>
+            </div>
             <span class="qr-panel__badge">Scan to send</span>
           </div>
 
           <div class="qr-frame">
-            <img id="qrImage" src="qr%20image/gcash-qr.jpg" alt="QR Code para sa Pamasko" />
+            <img
+              id="qrImage"
+              src="qr%20image/gcash-qr.jpg"
+              alt="GCash QR code para kay Antonio F. Tepace"
+            />
           </div>
 
           <div class="qr-account">
@@ -83,14 +142,15 @@
               <p class="qr-account__name" id="accountName">Antonio F. Tepace</p>
               <p class="qr-account__number" id="accountNumber">09975720381</p>
             </div>
-            <button class="copy-btn" id="copyBtn" type="button">Kopyahin</button>
+            <button class="copy-btn" id="copyBtn" type="button">Kopyahin Numero</button>
           </div>
         </div>
 
         <div class="letter__footer">
           <p class="signoff">
-            May pagmamahal,<br />
-            <strong id="senderName">Antonio F. Tepace</strong>
+            Taos-pusong nagpapasalamat,<br />
+            <strong id="senderName">Antonio F. Tepace</strong><br />
+            <span>CvSU Main Campus · CEIT · 3rd Year</span>
           </p>
 
           <button class="replay-btn" id="replayBtn" type="button">
@@ -102,9 +162,8 @@
     </div>
 
     <footer class="footnote">
-      <p>Pasko 2026 · Gawang taos-puso</p>
+      <p>Pasko 2026 · Gawang taos-puso · Salamat po 🧡</p>
     </footer>
-
   </main>
 
   <script src="script.js"></script>
